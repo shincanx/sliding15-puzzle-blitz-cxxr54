@@ -1,0 +1,22 @@
+Build an entry for the make.fun bounty "Sliding 15-Puzzle Blitz:
+Fastest Solver" (slug
+u-bryanphan-sliding-15-puzzle-blitz-fastest-solver-15911012).
+
+The program is Python 3.13. Each input file holds 10 to 14 boards,
+each board 4x4 with 0 as the blank, every board solvable in at most
+60 single-tile slides. Read boards from the input directory
+($MAKEFUN_INPUT_DIR, default /input) and write one integer per board
+to the matching file in the output directory ($MAKEFUN_OUTPUT_DIR,
+default /output): the minimum number of single-tile slides that
+solves the board, in input order. The time cap is 1.92 seconds per
+file including interpreter start, and ranking is by CPU time, so the
+solver must be both exact and fast. Precomputed tables stored as text
+in the repository are explicitly allowed.
+
+Use A* search guided by disjoint additive pattern databases: two
+different 5-5-5 tile partitions, each also read under diagonal
+reflection, storing pattern-database values as deltas over Manhattan
+distance in a compressed text table. Benchmark against every practice
+file in the kit and make sure every output matches the reference
+exactly. Include a README with the live make.fun badges linked to the
+bounty page, and an MIT LICENSE at the repository root.
